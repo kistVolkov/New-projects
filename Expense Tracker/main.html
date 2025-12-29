@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Expense Tracker</title>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>💸 Expense Tracker</h1>
+  <div class="budget">
+    Monthly Budget:
+    <input type="number" id="budgetInput" placeholder="Set budget">
+    <span id="budgetWarning"></span>
+  </div>
+</header>
+
+<main class="dashboard">
+
+  <!-- Filters -->
+  <section class="filters">
+    <input type="date" id="startDate">
+    <input type="date" id="endDate">
+
+    <select id="categoryFilter">
+      <option value="">All Categories</option>
+      <option>Food</option>
+      <option>Transport</option>
+      <option>Entertainment</option>
+      <option>Utilities</option>
+    </select>
+
+    <input type="text" id="searchInput" placeholder="Search...">
+    <button id="exportCSV">Export CSV</button>
+  </section>
+
+  <!-- Table -->
+  <section class="table-section">
+    <button id="addExpenseBtn">➕ Add Expense</button>
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Category</th>
+          <th>Description</th>
+          <th>Amount ($)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="expenseTable"></tbody>
+    </table>
+  </section>
+
+  <!-- Charts -->
+  <section class="charts">
+    <canvas id="categoryChart"></canvas>
+    <canvas id="lineChart"></canvas>
+  </section>
+
+</main>
+
+<!-- Modal -->
+<div class="modal hidden" id="expenseModal">
+  <form id="expenseForm">
+    <h2 id="modalTitle">Add Expense</h2>
+
+    <input type="date" id="date" required>
+    <input type="text" id="category" placeholder="Category" required>
+    <input type="text" id="description" placeholder="Description">
+    <input type="number" id="amount" placeholder="Amount" required>
+
+    <button type="submit">Save</button>
+    <button type="button" id="closeModal">Cancel</button>
+  </form>
+</div>
+
+<script src="func.js"></script>
+</body>
+</html>

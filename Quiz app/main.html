@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Quiz App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="quiz-container">
+  <h1> Quiz Questions</h1>
+
+  <!-- Progress -->
+  <div class="progress-bar">
+    <div id="progress"></div>
+  </div>
+
+  <!--Timer -->
+  <div class="timer">Time left: <span id="time">15</span>s</div>
+
+  <!-- Question -->
+  <h2 id="question"></h2>
+
+  <!-- Options -->
+  <div id="options"></div>
+
+  <!-- Navigation -->
+  <button id="nextBtn">Next</button>
+</div>
+
+<!-- Results Page -->
+<div class="results-container hidden">
+  <h2>Your Results</h2>
+  <p id="scoreText"></p>
+  <p id="highScoreText"></p>
+  <ul id="breakdown"></ul>
+  <button id="retryBtn">Retake Quiz</button>
+</div>
+
+<script src="func.js"></script>
+</body>
+</html>
